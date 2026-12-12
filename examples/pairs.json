@@ -1,0 +1,10 @@
+{
+  "arms": ["long", "short"],
+  "key": {"x": {"values": [8], "bits": "10"}, "y": {"values": [2], "bits": "01"}},
+  "records": [
+    {"task":"x","arm":"long","answer":{"values":[7],"bits":"10"}},
+    {"task":"x","arm":"short","answer":{"values":[8],"bits":"10"}},
+    {"task":"y","arm":"long","answer":{"values":[2],"bits":"01"}},
+    {"task":"y","arm":"short","error":"timed out"}
+  ]
+}

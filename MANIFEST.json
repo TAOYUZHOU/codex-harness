@@ -1,12 +1,13 @@
 {
-  "release": "2.0.0",
-  "manifest": "harness-v2.0.0",
+  "release": "2.1.0",
+  "manifest": "harness-v2.1.0",
   "runtime": "Python >= 3.10, standard library",
-  "source": "git tag v2.0.0; inventory excludes this file",
+  "source": "git tag v2.1.0; inventory excludes this file",
   "modules": [
     "portable entry and five skills",
     "local research records and checks",
-    "install and rollback"
+    "install and rollback",
+    "paired offline scoring of frozen responses, repository CLI only"
   ],
   "configuration": "--home > CODEX_HOME > ~/.codex; no plugin or hook changes",
   "interface": "research schema 2, local JSON and JSONL; CLI status 0=pass, nonzero=error",
@@ -16,13 +17,16 @@
     "command": "python3 -B -m unittest discover -s tests -v",
     "tests/test_harness.py": "metric, decision, evidence and dependency invariants, CLI error propagation",
     "tests/test_install.py": "dry run, conflicts, round trip, failed writes, symlinks, baseline drift",
-    "fixtures": "synthetic, temporary directories removed by unittest, no network or model calls"
+    "fixtures": "synthetic, temporary directories removed by unittest, no network or model calls",
+    "tests/test_benchmark.py": "exact and partial credit, missing and malformed answers, duplicate checks, usage accounting and precision sensitivity"
   },
   "sha256": {
     ".gitignore": "1d36f86093d54caf73e8c8a560fe143bd7b219fb335148c20f2faee3e0a7cb45",
-    "README.md": "94b44f5b30d8242fdbbae692860e57dbf1010c2d085ae27ab4e6ae2660541238",
+    "README.md": "344196ee3f9b0f777201fb7cc535fdff85635d34a42570cd18774a39913cde17",
+    "benchmark.py": "b8b3be7712b9644b52be1ff8133e33275db5b3d9288e2fa50b342991be5a11c9",
     "defaults/AGENTS.md": "1de175373d1a4f31ce8b46dc8b22438153cd7dd776c3dcb144d20034bf38ad03",
     "examples/demo.json": "9771378c2658da28ca39a642dc1e496d28ba2bfa40c2fe38bc8350167729747c",
+    "examples/pairs.json": "b488ba7d3006f09da0834019f07e7cd795076eab2b91ca001e77e290ec5aefec",
     "install.py": "91cb91d4423c050d01454961a37163860e56f448dc872e2a150a9ae9c7ca0cf5",
     "skills/agent-cost-control/SKILL.md": "0d4cbb2be69439a91475703efef4af885dafd0be31103b9bdc461aa2b9958847",
     "skills/agent-cost-control/references/verification.md": "2880bcc3a578c6bc71ba3b2278b571fac9e9a72e1668659fc2217a6478177122",
@@ -31,6 +35,7 @@
     "skills/proposition-driven-research/scripts/harness.py": "a3063564d17d89f59879c68febd34194e37ec9e0fc785acac009768352af6b97",
     "skills/solid-software-delivery/SKILL.md": "439962d94450bd1aa57b108cb6e829019e9276a7bbae99c7e73b906f820cab0e",
     "skills/yuzhou-collaboration/SKILL.md": "b46d1071e14e72c592b2d20d5c9eb6a90e612329c7efec4ca6ce1ced9e73cc22",
+    "tests/test_benchmark.py": "3c31de159964334426d92730ff853dccf41d083835a67021a013355f4fa7c600",
     "tests/test_harness.py": "da3654f595530ce3e7c2627de9063c2c1b2cf03594fa87e314f9264673e7d1c5",
     "tests/test_install.py": "32c58dbebcd2b74dc0ae21f95ad3e8dd58d65cb65924ce27665a734bd9804714"
   }
