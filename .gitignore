@@ -1,0 +1,10 @@
+.research/
+harness-backups/
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.DS_Store
+.coverage
+.pytest_cache/
+.ruff_cache/

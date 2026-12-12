@@ -1,0 +1,7 @@
+{
+  "kind": "snapshot",
+  "points": [
+    {"at": 1, "ids": ["sample-a", "sample-b"]},
+    {"at": 2, "ids": ["sample-b", "sample-c"]}
+  ]
+}
