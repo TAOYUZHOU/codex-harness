@@ -15,6 +15,7 @@ FILES = (
     "skills/plain-language-tech-share/SKILL.md",
     "skills/solid-software-delivery/SKILL.md",
     "skills/proposition-driven-research/scripts/harness.py",
+    "skills/proposition-driven-research/references/live.md",
     "skills/proposition-driven-research/SKILL.md",
     "skills/yuzhou-collaboration/SKILL.md",
     "AGENTS.md",

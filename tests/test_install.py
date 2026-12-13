@@ -34,6 +34,30 @@ class Installation(unittest.TestCase):
         self.assertEqual(self.cfg.read_text(), "untouched")
         self.assertFalse((self.home / install.FILES[0]).exists())
 
+    def test_optional_protocol_upgrade(self):
+        # Simulate a previous installation without the new on-demand file.
+        name = "skills/proposition-driven-research/references/live.md"
+        link = self.home / name
+        core = "skills/yuzhou-collaboration/SKILL.md"
+        research = "skills/proposition-driven-research/SKILL.md"
+        for key, data in install.payload().items():
+            if key != name:
+                dest = self.home / key
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(b"previous" if key in (core, research) else data)
+        changed = {core, research, name}
+        self.assertEqual(set(install.install(self.home)["changed"]), changed)
+        self.assertFalse(link.exists())
+        receipt = install.install(self.home, apply=True, replace=True)
+        self.assertIn("references/live.md", (self.home / research).read_text())
+        self.assertIn("proposition-driven-research/references/live.md",
+                      (self.home / core).read_text())
+        self.assertEqual(link.read_bytes(), (install.ROOT / name).read_bytes())
+        install.install(self.home, apply=True, rollback=Path(receipt["backup"]))
+        self.assertFalse(link.exists())
+        self.assertEqual((self.home / core).read_bytes(), b"previous")
+        self.assertEqual((self.home / research).read_bytes(), b"previous")
+
     def test_rollback_conflict(self):
         b = install.install(self.home, apply=True, replace=True)
         self.entry.write_text("later")
