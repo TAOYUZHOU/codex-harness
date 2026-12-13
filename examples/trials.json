@@ -1,0 +1,9 @@
+{
+ "arms":["full","lean"], "tasks":["one","two"],
+ "records":[
+  {"arm":"full","task":"one","state":"submitted","experiment":true,"replay":false,"review":true,"evidence":"demo/1","calls":[{"prompt":400,"cached":80,"output":120,"thinking":60}]},
+  {"arm":"lean","task":"one","state":"submitted","experiment":true,"replay":true,"review":true,"evidence":"demo/2","calls":[{"prompt":200,"cached":0,"output":160,"thinking":80}]},
+  {"arm":"full","task":"two","state":"infra","calls":[null]},
+  {"arm":"lean","task":"two","state":"no_submission","calls":[{"prompt":200,"cached":0,"output":110,"thinking":10}]}
+ ]
+}
